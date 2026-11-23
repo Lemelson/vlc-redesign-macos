@@ -46,6 +46,8 @@
 
 </div>
 
+> **Standalone Swift repository (non-fork):** [`Lemelson/vlc-redesign-mac`](https://github.com/Lemelson/vlc-redesign-mac) — lightweight mirror with the SwiftUI/AppKit module, docs, media, and releases (kept in sync with this full VLC 4 source fork).
+
 ---
 
 ## Stock VLC vs. VLC Redesign
