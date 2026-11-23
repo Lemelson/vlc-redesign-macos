@@ -1,22 +1,76 @@
+<div align="center">
+
 # VLC Redesign for macOS
 
 **Juxtopposed's VLC redesign, built as a native Mac app in Swift, on top of VLC 4's unmodified engine.**
 
-![VLC Redesign for macOS in dark mode: the library panel, the player and the queue in one window.](media/hero-player-library-queue-dark.jpg)
+<p>
+  <a href="https://github.com/Lemelson/vlc-redesign-macos/releases/latest/download/VLC-Redesign-1.0.4-universal.dmg">
+    <img src="https://img.shields.io/badge/Download_VLC_Redesign_1.0.4-Universal_DMG-FF8800?style=for-the-badge&logo=apple&logoColor=white" alt="Download VLC Redesign 1.0.4 (Universal DMG)">
+  </a>
+  <a href="https://github.com/Lemelson/vlc-redesign-macos/releases">
+    <img src="https://img.shields.io/badge/All_Releases-Changelog-222226?style=for-the-badge&logo=github&logoColor=white" alt="All Releases">
+  </a>
+</p>
 
-macOS 14+ · Apple silicon and Intel · Swift 6 · SwiftUI + AppKit · VLC 4 engine untouched · GPL-2.0-or-later · design CC BY 4.0
+<p>
+  <img src="https://img.shields.io/badge/macOS-14%2B-111114?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Arch-Apple_Silicon_%26_Intel-33333A?style=flat-square" alt="Apple Silicon and Intel">
+  <a href="https://github.com/Lemelson/vlc-redesign-macos/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Lemelson/vlc-redesign-macos?style=flat-square&label=Release&color=FF8800" alt="Latest Release">
+  </a>
+  <a href="https://github.com/Lemelson/vlc-redesign-macos/releases">
+    <img src="https://img.shields.io/github/downloads/Lemelson/vlc-redesign-macos/total?style=flat-square&label=Downloads&color=2EA043" alt="Downloads">
+  </a>
+  <img src="https://img.shields.io/badge/Swift_6-SwiftUI_%2B_AppKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6, SwiftUI and AppKit">
+  <a href="../COPYING">
+    <img src="https://img.shields.io/badge/License-GPL--2.0--or--later-2F6FED?style=flat-square" alt="GPL-2.0-or-later">
+  </a>
+</p>
 
-> Unofficial. Not affiliated with or endorsed by VideoLAN or Juxtopposed.
+<p>
+  <a href="#stock-vlc-vs-vlc-redesign">Before / After</a> ·
+  <a href="#download">Install</a> ·
+  <a href="#highlights">Highlights</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#figma-vs-this-app">Figma vs. App</a> ·
+  <a href="#build-from-source">Build</a> ·
+  <a href="#for-vlc-developers">For VLC Devs</a>
+</p>
+
+<p>
+  <img src="media/demo-tour.gif" alt="VLC Redesign for macOS interactive tour: dark player, light player, subtitle timeline, audio EQ, library grid, global settings, customize player and mini player" width="100%">
+</p>
+
+<sub>VLC 4 engine untouched · Design CC BY 4.0 · <em>Unofficial. Not affiliated with or endorsed by VideoLAN or Juxtopposed.</em></sub>
+
+</div>
+
+---
+
+## Stock VLC vs. VLC Redesign
+
+Same VLC 4 playback core underneath — completely rebuilt native macOS interface on top.
+
+![Stock VLC vs VLC Redesign: Player Interface](media/before-after-player.jpg)
+
+![Stock VLC vs VLC Redesign: Preferences and Settings](media/before-after-settings.jpg)
+
+![Stock VLC vs VLC Redesign: Toolbar Customization](media/before-after-customize.jpg)
+
+---
 
 ## Download
 
-**[Download VLC Redesign 1.0.4](https://github.com/Lemelson/vlc-redesign-macos/releases/latest)** (`VLC-Redesign-1.0.4-universal.dmg`): one file for any Mac with macOS 14 Sonoma or later, Apple silicon or Intel.
+**[Download VLC Redesign 1.0.4](https://github.com/Lemelson/vlc-redesign-macos/releases/latest/download/VLC-Redesign-1.0.4-universal.dmg)** (`VLC-Redesign-1.0.4-universal.dmg`, see [release notes](https://github.com/Lemelson/vlc-redesign-macos/releases/latest)): one universal disk image for any Mac running **macOS 14 Sonoma or later** (Apple silicon and Intel).
 
 <img src="media/install-dmg.jpg" width="560" alt="The disk image: drag VLC Redesign onto Applications">
 
 1. Open the DMG and drag **VLC Redesign** onto **Applications**.
-2. Open VLC Redesign from Applications.
-3. The first time, macOS asks you to confirm the app, because this build is not notarized by Apple. On macOS 14, Control-click the app and choose **Open**. On macOS 15 and later, open it once, then click **Open Anyway** in **System Settings > Privacy & Security**. The [release notes](https://github.com/Lemelson/vlc-redesign-macos/releases/latest) have the details.
+2. Open **VLC Redesign** from Applications.
+3. The first time, macOS asks you to confirm the app, because this build is not notarized by Apple:
+   - **macOS 14:** Control-click the app and choose **Open**.
+   - **macOS 15 and later:** open it once, then click **Open Anyway** in **System Settings → Privacy & Security**.
 
 **It does not open?** Nothing else needs installing: the engine, codecs and updater are inside the app. 1.0.0 and 1.0.1 asked for macOS 27.2 by mistake (Finder showed the icon crossed out); 1.0.2 and later run on macOS 14 and later again, so install the latest first. If it still fails, [open an issue](https://github.com/Lemelson/vlc-redesign-macos/issues) with the output of:
 
@@ -24,7 +78,9 @@ macOS 14+ · Apple silicon and Intel · Swift 6 · SwiftUI + AppKit · VLC 4 eng
 sw_vers; uname -m; xattr "/Applications/VLC Redesign.app"; defaults read "/Applications/VLC Redesign.app/Contents/Info" CFBundleShortVersionString
 ```
 
-Updates come through the app itself (Sparkle, the updater the official VLC for Mac uses): on its second launch it asks whether to check for them automatically, and you can change that in Settings > General. It is a separate app and leaves an installed VLC untouched. The *Source code* files on the release page are the source, not the app.
+Updates come through the app itself (Sparkle, the updater the official VLC for Mac uses): on its second launch it asks whether to check for them automatically, and you can change that in **Settings → General**. It is a separate app (`/Applications/VLC Redesign.app`) and leaves an installed VLC untouched. The *Source code* archives on the release page are the source, not the app.
+
+---
 
 ## What this is
 
@@ -34,7 +90,44 @@ This fork does. It is a new VLC interface module, `modules/gui/macosx_redesign`,
 
 VLC itself is unchanged. Playback, codecs, network streams, conversion, the media library and settings all come from upstream VLC 4. Against the upstream base (`4ca4eb0c3e`), `git diff` over `src/`, `lib/`, `include/` and `modules/gui/macosx` is empty.
 
+---
+
+## Highlights
+
+**Player**
+- 40 pt top bar with native traffic lights, title, and library and queue toggles; framed video; Hide UI (`⌘\`) and a fullscreen reveal.
+- Control bar: seek bar with preview thumbnails, a volume cone from 0 to 200 %, and one track popover for subtitles, audio and video.
+- Continue-watching toast with a resume marker on the seek bar; an on-screen display of the key you pressed.
+- Subtitle timeline as a seek-bar mode, with cue blocks and nudges (SRT, WebVTT, ASS/SSA).
+
+**Side panels** *(overlay the video and never shrink it)*
+- Playback, Video (Essential, Crop and Colors filter cards; HDR), Audio (10-band equalizer, compressor, spatializer, stereo widener, presets) and Subtitles.
+- Queue with sort, repeat, shuffle and drag from the library; bookmarks; chapters.
+
+**Library**
+- A compact library beside the video: Home, Recent, Videos, Music, network streams and playlists, plus an icon rail with pins.
+- A full-window library with Home, a grid with watched states, a list view, a mini player and search (`⌥⌘F`).
+
+**Settings and dialogs**
+- 13 settings pages in Dark and Light, from General and Privacy to Network, Performance, Recording/Casting/Streaming and local Lua extensions; a keyboard-shortcut editor.
+- Open Network Stream, Open Disc, Capture Device, Convert, Stream, Open from Clipboard, New Playlist.
+
+**Customization**
+- Customize Player with live drag and drop, a two-row bottom bar, and profiles.
+- Onboarding with a media folder, the theme, nine accent colours and the basic shortcuts.
+
+**A real Mac app**
+- Menu bar mirroring the app menu, native fullscreen and Spaces, Picture in Picture, media keys and Now Playing.
+- Accessibility labels and actions, and reduce-motion support.
+- The colour, type and size tokens and the icons are generated from the Figma file (`tools/gen-tokens.py`, `tools/gen-icons.py`).
+
+Some limits come from the engine: no reverse playback, HDR offers Auto only, and OpenSubtitles needs your own API key.
+
+---
+
 ## Gallery
+
+![VLC Redesign for macOS in dark mode: the library panel, the player and the queue in one window.](media/hero-player-library-queue-dark.jpg)
 
 <table>
 <tr>
@@ -70,11 +163,13 @@ VLC itself is unchanged. Playback, codecs, network streams, conversion, the medi
 </tr>
 </table>
 
-The video area in these renders shows the still from the Figma design (the pixel cat). The screenshots were rendered offscreen by the project's `mxr-snapshot` tool at 2x, using the same SwiftUI views the app runs.
+<sub>The video area in these renders shows the still from the Figma design (the pixel cat). The screenshots were rendered offscreen by the project's `mxr-snapshot` tool at 2x, using the same SwiftUI views the app runs.</sub>
+
+---
 
 ## Figma vs. this app
 
-Figma on the left, the app on the right, same size, same Figma node.
+Figma on the left, the app on the right — same size, same Figma node.
 
 ![Player, dark: Figma (left) and the app (right).](media/compare-player-dark.jpg)
 <sub>Player, dark.</sub>
@@ -88,36 +183,7 @@ Figma on the left, the app on the right, same size, same Figma node.
 ![Global Settings: Figma (left) and the app (right).](media/compare-settings.jpg)
 <sub>Global Settings, before 1.0. The app leaves out the interface-language row on purpose (no translations yet); the update rows came back in 1.0 with the updater. The reasons are in the [decisions log](../redesign/docs/DECISIONS.md).</sub>
 
-## Highlights
-
-**Player**
-- 40 pt top bar with native traffic lights, title, and library and queue toggles; framed video; Hide UI (⌘\\) and a fullscreen reveal.
-- Control bar: seek bar with preview thumbnails, a volume cone from 0 to 200 %, and one track popover for subtitles, audio and video.
-- Continue-watching toast with a resume marker on the seek bar; an on-screen display of the key you pressed.
-- Subtitle timeline as a seek-bar mode, with cue blocks and nudges (SRT, WebVTT, ASS/SSA).
-
-**Side panels** (they overlay the video and do not shrink it)
-- Playback, Video (Essential, Crop and Colors filter cards; HDR), Audio (equalizer, compressor, spatializer, stereo widener, presets) and Subtitles.
-- Queue with sort, repeat, shuffle and drag from the library; bookmarks; chapters.
-
-**Library**
-- A compact library beside the video: Home, Recent, Videos, Music, network streams and playlists, plus an icon rail with pins.
-- A full-window library with Home, a grid with watched states, a list view, a mini player and search (⌥⌘F).
-
-**Settings and dialogs**
-- 13 settings pages in Dark and Light, from General and Privacy to Network, Performance, Recording/Casting/Streaming and local Lua extensions; a keyboard-shortcut editor.
-- Open Network Stream, Open Disc, Capture Device, Convert, Stream, Open from Clipboard, New Playlist.
-
-**Customization**
-- Customize Player with drag and drop, a two-row bottom bar, and profiles.
-- Onboarding with a media folder, the theme, nine accent colours and the basic shortcuts.
-
-**A real Mac app**
-- Menu bar mirroring the app menu, native fullscreen and Spaces, Picture in Picture, media keys and Now Playing.
-- Accessibility labels and actions, and reduce-motion support.
-- The colour, type and size tokens and the icons are generated from the Figma file (`tools/gen-tokens.py`, `tools/gen-icons.py`).
-
-Some limits come from the engine: no reverse playback, HDR offers Auto only, and OpenSubtitles needs your own API key.
+---
 
 ## Build from source
 
@@ -164,18 +230,22 @@ swift run mxr-snapshot list   # offscreen renders and Figma comparison
 
 The full guide, with sanity checks and troubleshooting, is in [`redesign/docs/BUILD.md`](../redesign/docs/BUILD.md). All of this was verified on one Mac; a run on a fresh machine has not been done yet. Reports are very welcome.
 
+---
+
 ## Status
 
 **Release 1.0.4** (November 2026): one universal DMG for macOS 14+ with built-in updates. See the [release notes](https://github.com/Lemelson/vlc-redesign-macos/releases/latest).
 
 **New in 1.0.4**: two fixes found in a second review. The library now also reports a folder macOS blocks so tightly that it looks missing (1.0.3 could skip the notice in that case), and the media keys and Control Center play/pause can no longer close the app if macOS sends them from a background thread.
 
-**New in 1.0.3**: steadier. The VLC engine is now built as a release (in 1.0.0–1.0.2 it kept VLC's development checks on, and any failed check closed the app at once). When macOS blocks a library folder (for example after "Don't Allow" for Apple Music and the media library), the library says which folder and opens the right System Settings pane instead of quietly leaving its files out; macOS's permission prompts now explain why VLC asks. Three crashes found in a code audit are fixed (typing "inf" or a huge number into the time field, an error while drawing the waveform of an unusual audio file, a damaged library-store.json), and the first-launch window is large enough for the whole welcome screen.
+<details>
+<summary><strong>Previous releases (1.0.3, 1.0.2, 1.0.1)</strong></summary>
 
-**New in 1.0.2**: the app runs on macOS 14 to 26 again. In 1.0.0 and 1.0.1 the main program and 15 engine plugins written in Objective-C were marked as needing macOS 27.2, the version of the SDK they were built with, so older systems refused to open the app ([#2](https://github.com/Lemelson/vlc-redesign-macos/issues/2)). The cause was in the build: libtool dropped the minimum macOS version from the Objective-C compiler. `configure.m4` puts it back, and the release tools now refuse any app in which a single binary needs a newer macOS than the app promises. Why 14 and not older: the engine and the updater run on older systems, but the interface's data layer uses Apple's Observation framework, which starts with macOS 14; the app uses nothing newer, so it looks the same on 14 through 27.
+- **New in 1.0.3**: steadier. The VLC engine is now built as a release (in 1.0.0–1.0.2 it kept VLC's development checks on, and any failed check closed the app at once). When macOS blocks a library folder (for example after "Don't Allow" for Apple Music and the media library), the library says which folder and opens the right System Settings pane instead of quietly leaving its files out; macOS's permission prompts now explain why VLC asks. Three crashes found in a code audit are fixed (typing "inf" or a huge number into the time field, an error while drawing the waveform of an unusual audio file, a damaged library-store.json), and the first-launch window is large enough for the whole welcome screen.
+- **New in 1.0.2**: the app runs on macOS 14 to 26 again. In 1.0.0 and 1.0.1 the main program and 15 engine plugins written in Objective-C were marked as needing macOS 27.2, the version of the SDK they were built with, so older systems refused to open the app ([#2](https://github.com/Lemelson/vlc-redesign-macos/issues/2)). The cause was in the build: libtool dropped the minimum macOS version from the Objective-C compiler. `configure.m4` puts it back, and the release tools now refuse any app in which a single binary needs a newer macOS than the app promises. Why 14 and not older: the engine and the updater run on older systems, but the interface's data layer uses Apple's Observation framework, which starts with macOS 14; the app uses nothing newer, so it looks the same on 14 through 27.
+- **New in 1.0.1**: an update check that falls during a video now runs once playback stops instead of the next day; About has a Licenses link (VLC's GPL and LGPL, Sparkle, the fonts); the update ⓘ says exactly what is sent; the DMG's Finder layout no longer carries data from the Mac that built it; "Play locally while streaming" shows the stream's own picture, in sync, from one open of the source.
 
-
-**New in 1.0.1**: an update check that falls during a video now runs once playback stops instead of the next day; About has a Licenses link (VLC's GPL and LGPL, Sparkle, the fonts); the update ⓘ says exactly what is sent; the DMG's Finder layout no longer carries data from the Mac that built it; "Play locally while streaming" shows the stream's own picture, in sync, from one open of the source.
+</details>
 
 **Verified for 1.0.1**
 - 657 of 657 Swift tests pass, none skipped.
@@ -195,6 +265,8 @@ The full guide, with sanity checks and troubleshooting, is in [`redesign/docs/BU
 
 The full record is in [`redesign/design/SCREENS.md`](../redesign/design/SCREENS.md), [`redesign/docs/DECISIONS.md`](../redesign/docs/DECISIONS.md) (60 decisions) and [`redesign/research/final-polish/results/`](../redesign/research/final-polish/results/).
 
+---
+
 ## How it was made
 
 One person, Lemelson, built it in about two days, working with many AI agents in parallel: **Claude Opus 5.5** (Anthropic, in Claude Code) and **GPT-6.1 Sol** (OpenAI, in Codex).
@@ -207,6 +279,8 @@ One person, Lemelson, built it in about two days, working with many AI agents in
 - **Engine tests and live acceptance.** Native test suites run against the real VLC engine. Acceptance agents drove the installed app on a real Mac.
 
 About 43k lines of Swift sources, 14k lines of Swift tests, and 10k lines of Objective-C bridge.
+
+---
 
 ## For VLC developers
 
